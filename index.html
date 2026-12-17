@@ -1,0 +1,200 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<title>TechAI — всё о технике с ИИ</title>
+<meta name="claude:search" content="TechAI — сайт о современной технике: смартфоны, ноутбуки, умные устройства и гаджеты с ИИ. Внутри ИИ-ассистент, который отвечает на вопросы о технике и подбирает гаджет под задачу и бюджет. Похоже на технологический журнал с чатом.">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<style>
+:root{--bg:#f6f7fb;--card:#fff;--text:#14161f;--muted:#5d6376;--line:#e3e6ef;--accent:#5b4bff;--accent2:#00b8d9;--accent-text:#fff;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0d0f17;--card:#171a26;--text:#eceef6;--muted:#9aa1b8;--line:#272b3b;--accent:#8b7dff;--accent2:#33d1ee;--accent-text:#0d0f17;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0d0f17;--card:#171a26;--text:#eceef6;--muted:#9aa1b8;--line:#272b3b;--accent:#8b7dff;--accent2:#33d1ee;--accent-text:#0d0f17;color-scheme:dark}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.55 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.wrap{max-width:1080px;margin:0 auto;padding:0 20px}
+header{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;background:var(--bg);border-bottom:1px solid var(--line)}
+header .wrap{display:flex;align-items:center;justify-content:space-between;height:60px}
+.logo{font-weight:800;font-size:20px;letter-spacing:-.5px}
+.logo b{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+nav{display:flex;gap:18px;font-size:14px}
+nav a{color:var(--muted);text-decoration:none}
+nav a:hover{color:var(--text)}
+.hero{padding:64px 0 40px}
+.badge{display:inline-block;font-size:13px;padding:4px 12px;border-radius:99px;border:1px solid var(--line);color:var(--muted);background:var(--card)}
+h1{font-size:clamp(34px,6vw,60px);line-height:1.05;letter-spacing:-1.5px;margin:18px 0 14px;max-width:760px}
+h1 span{background:linear-gradient(90deg,var(--accent),var(--accent2));-webkit-background-clip:text;background-clip:text;color:transparent}
+.lead{color:var(--muted);font-size:18px;max-width:600px;margin:0 0 26px}
+.btn{display:inline-block;border:0;cursor:pointer;font:inherit;font-weight:600;background:var(--accent);color:var(--accent-text);padding:12px 22px;border-radius:12px;text-decoration:none}
+.btn.ghost{background:transparent;color:var(--text);border:1px solid var(--line);margin-left:8px}
+section{padding:36px 0}
+h2{font-size:28px;letter-spacing:-.6px;margin:0 0 6px}
+.sub{color:var(--muted);margin:0 0 22px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:20px}
+.ico{width:46px;height:46px;border-radius:12px;display:grid;place-items:center;font-size:24px;background:linear-gradient(135deg,var(--accent),var(--accent2));margin-bottom:12px}
+.card h3{margin:0 0 6px;font-size:18px}
+.card p{margin:0;color:var(--muted);font-size:15px}
+.tag{font-size:12px;color:var(--accent);font-weight:700;text-transform:uppercase;letter-spacing:.6px}
+.ai{background:var(--card);border:1px solid var(--line);border-radius:20px;padding:22px}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin-bottom:14px}
+.chip{font:inherit;font-size:14px;cursor:pointer;background:var(--bg);color:var(--text);border:1px solid var(--line);border-radius:99px;padding:6px 14px}
+.chip:hover{border-color:var(--accent)}
+#log{min-height:140px;max-height:420px;overflow-y:auto;display:flex;flex-direction:column;gap:10px;margin-bottom:14px}
+.msg{padding:10px 14px;border-radius:14px;max-width:88%;white-space:pre-wrap;word-wrap:break-word}
+.msg.u{align-self:flex-end;background:var(--accent);color:var(--accent-text)}
+.msg.a{align-self:flex-start;background:var(--bg);border:1px solid var(--line)}
+.row{display:flex;gap:8px}
+input[type=text]{flex:1;min-width:0;font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+input[type=text]:focus,select:focus{outline:2px solid var(--accent);outline-offset:0}
+.picker{display:grid;grid-template-columns:repeat(auto-fit,minmax(180px,1fr));gap:10px;margin-bottom:12px}
+select{font:inherit;color:var(--text);background:var(--bg);border:1px solid var(--line);border-radius:12px;padding:11px}
+#pickOut{margin-top:14px}
+.note{font-size:13px;color:var(--muted);margin-top:10px}
+.pc{background:var(--bg);border:1px solid var(--line);border-radius:14px;padding:16px;margin-top:12px}
+.pc h3{margin:0 0 2px;font-size:18px}
+.pc .pr{color:var(--accent);font-weight:700;font-size:17px;margin-bottom:8px}
+.pc p{margin:4px 0;font-size:15px}
+.pc .lk{margin-top:10px;display:flex;gap:8px;flex-wrap:wrap}
+.pc .lk a{font-size:14px;text-decoration:none;color:var(--text);border:1px solid var(--line);background:var(--card);padding:6px 12px;border-radius:99px}
+.pc .lk a:hover{border-color:var(--accent)}
+footer{border-top:1px solid var(--line);padding:26px 0;color:var(--muted);font-size:14px;margin-top:30px}
+@media(max-width:640px){nav{display:none}.btn.ghost{margin:10px 0 0}}
+</style>
+</head>
+<body>
+<header><div class="wrap"><div class="logo">Tech<b>AI</b></div>
+<nav><a href="#topics">Темы</a><a href="#assistant">ИИ-ассистент</a><a href="#picker">Подбор гаджета</a></nav></div></header>
+
+<main class="wrap">
+<div class="hero">
+<span class="badge">⚡ Техника + искусственный интеллект</span>
+<h1>Всё о технике — <span>и ИИ, который разбирается в ней</span></h1>
+<p class="lead">Смартфоны, ноутбуки, умный дом и гаджеты. Спросите ИИ-ассистента или попросите подобрать устройство под вашу задачу и бюджет.</p>
+<a class="btn" href="#assistant">Спросить ИИ</a><a class="btn ghost" href="#picker">Подобрать гаджет</a>
+</div>
+
+<section id="topics">
+<h2>О чём мы пишем</h2><p class="sub">Главные направления современной техники</p>
+<div class="grid">
+<div class="card"><div class="ico">📱</div><span class="tag">Смартфоны</span><h3>ИИ в кармане</h3><p>Камеры, перевод на лету и ассистенты прямо на устройстве.</p></div>
+<div class="card"><div class="ico">💻</div><span class="tag">Ноутбуки</span><h3>Мощность и автономность</h3><p>Процессоры с нейроблоками, лёгкие корпуса и экраны нового поколения.</p></div>
+<div class="card"><div class="ico">🏠</div><span class="tag">Умный дом</span><h3>Дом, который понимает</h3><p>Свет, климат и безопасность, которые подстраиваются под вас.</p></div>
+<div class="card"><div class="ico">🎧</div><span class="tag">Носимая техника</span><h3>Часы и наушники</h3><p>Здоровье, шумоподавление и голосовые помощники на запястье.</p></div>
+<div class="card"><div class="ico">🤖</div><span class="tag">Робототехника</span><h3>Роботы-помощники</h3><p>От пылесосов с ИИ до промышленных манипуляторов.</p></div>
+<div class="card"><div class="ico">🎮</div><span class="tag">Игры и графика</span><h3>Видеокарты и консоли</h3><p>Трассировка лучей и апскейлинг на основе нейросетей.</p></div>
+</div>
+</section>
+
+<section id="assistant">
+<h2>ИИ-ассистент по технике</h2><p class="sub">Задайте любой вопрос: сравнить устройства, разобраться в терминах, решить проблему.</p>
+<div class="ai">
+<div class="chips" id="chips">
+<button class="chip">Чем OLED отличается от IPS?</button>
+<button class="chip">Что такое NPU в процессоре?</button>
+<button class="chip">Как продлить жизнь батареи телефона?</button>
+<button class="chip">Какой ноутбук взять студенту?</button>
+</div>
+<div id="log"><div class="msg a">Привет! Я ИИ-ассистент TechAI. Спросите меня о смартфонах, ноутбуках, умном доме и другой технике.</div></div>
+<div class="row"><input type="text" id="q" placeholder="Ваш вопрос о технике…" aria-label="Вопрос"><button class="btn" id="send">Отправить</button></div>
+<div class="note" id="aiNote"></div>
+</div>
+</section>
+
+<section id="picker">
+<h2>Подбор гаджета</h2><p class="sub">Выберите параметры, и ИИ предложит варианты.</p>
+<div class="ai">
+<div class="picker">
+<select id="pCat" aria-label="Категория"><option>Смартфон</option><option>Ноутбук</option><option>Наушники</option><option>Умные часы</option><option>Планшет</option><option>Устройство для умного дома</option></select>
+<select id="pBud" aria-label="Бюджет"><option>до 30 000 ₽</option><option selected>30 000–70 000 ₽</option><option>70 000–150 000 ₽</option><option>без ограничений</option></select>
+<select id="pUse" aria-label="Задача"><option>Повседневное использование</option><option>Работа и учёба</option><option>Игры</option><option>Фото и видео</option><option>Спорт и здоровье</option></select>
+</div>
+<button class="btn" id="pick">Подобрать</button>
+<div id="pickOut"></div>
+</div>
+</section>
+</main>
+
+<footer><div class="wrap">© 2026 TechAI. ИИ-ответы носят справочный характер: цены и характеристики лучше проверять у продавца.</div></footer>
+
+<script>
+(function(){
+var SYS="Ты — ИИ-ассистент сайта TechAI о технике (смартфоны, ноутбуки, гаджеты, умный дом). Отвечай по-русски, дружелюбно, чётко и коротко (до 150 слов), без Markdown-разметки. Если вопрос не о технике, мягко верни разговор к теме. Не выдумывай точные цены и характеристики конкретных моделей, если не уверен: говори о типах устройств и критериях выбора.";
+var sample=null, history=[], busy=false;
+var log=document.getElementById('log'), q=document.getElementById('q'), send=document.getElementById('send'), note=document.getElementById('aiNote');
+var pick=document.getElementById('pick'), pickOut=document.getElementById('pickOut');
+
+function add(cls,text){var d=document.createElement('div');d.className='msg '+cls;d.textContent=text;log.appendChild(d);log.scrollTop=log.scrollHeight;return d}
+function errText(e){
+  if(e&&e.code==='not_granted')return 'Доступ к ИИ не разрешён. Разрешите его при запросе и попробуйте снова.';
+  if(e&&e.code==='rate_limited')return 'Слишком много запросов. Подождите немного.';
+  return 'Не удалось получить ответ. Попробуйте ещё раз.';
+}
+async function getSample(){
+  if(sample)return sample;
+  try{sample=await claude.use('sample')}catch(e){sample=null}
+  return sample;
+}
+async function ask(text){
+  if(busy||!text.trim())return;
+  var s=await getSample();
+  if(!s){note.textContent='ИИ доступен только при открытии страницы в Claude.';return}
+  busy=true;send.disabled=true;q.value='';
+  add('u',text);
+  history.push({role:'user',content:text});
+  var el=add('a','Думаю…');
+  var msgs=history.map(function(m,i){return i===0?{role:'user',content:SYS+'\n\nВопрос пользователя: '+m.content}:m});
+  try{
+    var r=await s(msgs,{cache:false,onText:function(t){el.textContent=t.text;log.scrollTop=log.scrollHeight}});
+    el.textContent=r.text;
+    history.push({role:'assistant',content:r.text});
+  }catch(e){
+    el.textContent=errText(e);
+    history.pop();
+  }
+  busy=false;send.disabled=false;
+}
+send.addEventListener('click',function(){ask(q.value)});
+q.addEventListener('keydown',function(e){if(e.key==='Enter')ask(q.value)});
+document.getElementById('chips').addEventListener('click',function(e){
+  if(e.target.classList.contains('chip'))ask(e.target.textContent);
+});
+function mk(tag,cls,text){var e=document.createElement(tag);if(cls)e.className=cls;if(text!=null)e.textContent=text;return e}
+function lnk(text,url){var a=mk('a',null,text);a.href=url;a.target='_blank';a.rel='noopener noreferrer';return a}
+function renderPicks(items){
+  pickOut.textContent='';
+  items.slice(0,3).forEach(function(it){
+    var name=String(it.name||'');if(!name)return;
+    var c=mk('div','pc');
+    c.appendChild(mk('h3',null,name));
+    c.appendChild(mk('div','pr',String(it.price||'')));
+    if(it.why)c.appendChild(mk('p',null,String(it.why)));
+    if(it.note)c.appendChild(mk('p',null,'⚠️ '+String(it.note)));
+    var l=mk('div','lk');
+    l.appendChild(lnk('🖼 Фото','https://www.google.com/search?tbm=isch&q='+encodeURIComponent(name)));
+    l.appendChild(lnk('🛒 Цены','https://market.yandex.ru/search?text='+encodeURIComponent(name)));
+    c.appendChild(l);
+    pickOut.appendChild(c);
+  });
+  pickOut.appendChild(mk('div','note','Цены примерные и могут отличаться в магазинах — проверяйте перед покупкой.'));
+}
+pick.addEventListener('click',async function(){
+  var s=await getSample();
+  if(!s){pickOut.textContent='ИИ доступен только при открытии страницы в Claude.';return}
+  var cat=document.getElementById('pCat').value, bud=document.getElementById('pBud').value, use=document.getElementById('pUse').value;
+  pick.disabled=true;pickOut.textContent='Ищу актуальные модели и цены…';
+  var web=false;try{var l=await s.limits();web=!!(l&&l.webSearch)}catch(e){}
+  var prompt='Ты — эксперт по технике на сайте TechAI. Сегодня 17 декабря 2026 года. Подбери ровно 3 КОНКРЕТНЫЕ модели, которые сейчас продаются в России. Категория: '+cat+'. Бюджет: '+bud+'. Задача: '+use+'. Называй точное полное название модели (бренд + модель). Цены указывай в рублях, ориентируясь на актуальные цены в российских магазинах, с пометкой «около», если не уверен. Верни ТОЛЬКО JSON-массив без пояснений и без markdown-ограждений вида [{"name":"полное название модели","price":"около 45 000 ₽","why":"1–2 предложения, чем хороша","note":"на что обратить внимание"}]. Текст по-русски.';
+  try{
+    var r=await s.json(prompt,{webSearch:web,cache:false});
+    var items=Array.isArray(r)?r:(r&&r.items)||[];
+    if(!items.length)throw new Error('empty');
+    renderPicks(items);
+  }catch(e){pickOut.textContent=(e&&e.code)?errText(e):'Не удалось подобрать модели. Попробуйте ещё раз.'}
+  pick.disabled=false;
+});
+})();
+</script>
+</body>
+</html>
